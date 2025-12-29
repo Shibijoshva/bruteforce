@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ESP32 Lock Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="card" id="loginBox">
+  <h2>🔐 Admin Login</h2>
+  <input id="u" placeholder="Username">
+  <input id="p" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+  <p class="error" id="loginMsg"></p>
+</div>
+
+<!-- DASHBOARD -->
+<div class="card hidden" id="panel">
+  <h2>🛠 Admin Dashboard</h2>
+
+  <div class="section">
+    <button class="unlock" onclick="unlock()">🔓 UNLOCK</button>
+  </div>
+
+  <div class="section">
+    <input id="newPwd" placeholder="New 4-digit password">
+    <button onclick="changePassword()">Change Password</button>
+  </div>
+
+  <div class="section status">
+    <p><strong>Status:</strong> <span id="status">Checking...</span></p>
+    <p><strong>Last Action:</strong> <span id="lastAction">—</span></p>
+  </div>
+
+  <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
